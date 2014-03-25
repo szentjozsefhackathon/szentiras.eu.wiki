@@ -9,3 +9,4 @@
 
 # Fejlesztői környezet
 - NetBeans
+- https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
