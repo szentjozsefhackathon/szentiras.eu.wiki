@@ -1,0 +1,1 @@
+Ha segíteni szeretnél, kattints [ide](Hogyan segíthetek?)!
