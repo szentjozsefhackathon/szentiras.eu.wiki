@@ -1,1 +1,1 @@
-Ha segíteni szeretnél, kattints [ide](Hogyan segíthetek?)!
+Ha segíteni szeretnél, kattints [ide](Hogyan-segíthetek)!
