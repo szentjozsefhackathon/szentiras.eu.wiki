@@ -6,6 +6,7 @@
 - a2enmode rewrite
 
 # Windows
+- xampp
 
 # Fejlesztői környezet
 - NetBeans
