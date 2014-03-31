@@ -7,7 +7,17 @@
 
 # Windows
 - xampp
+-- új vhost
+- composer
 
 # Fejlesztői környezet
 - NetBeans
 - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
+
+# Telepítés
+## DB
+- adatbázis létrehozása
+- séma és tesztadatbázis importálása
+
+## App
+- composer futtatása
