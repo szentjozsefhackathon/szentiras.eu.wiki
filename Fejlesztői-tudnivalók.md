@@ -21,3 +21,21 @@
 
 ## App
 - composer futtatása
+
+# Néhány vegyes gondolat
+- continuous deployment van, azaz:
+    - push után a travis-mc.org/borazslo/szentiras.hu
+        - letölti a függőségeket
+        - létrehozza az adatbázist
+        - lefuttatja a séma manipuláló migrationöket és a data seedert (ami a tesztadatokat tölti be)
+        - lefuttatja a teszteket
+        - sikeres tesztek esetén felpusholja a staging environmentbe az aktuális állapotot
+    - a staging environmentben (staging.szentiras.hu) van egy git hook, ami push után
+        - leállítja a webkiszolgálót
+        - átáll az új kódra
+        - letölti a függőségeket
+        - lefuttatja a migrationöket (a seedert nem, hiszen azok csak az integrációs tesztek adatai)
+        - elindítja a webkiszolgálót
+- fontos, hogy az adatbázisséma minden módosítása migration legyen
+    - feltöltés előtt tesztelni kell, ehhez --env=testing beállításnál használható a migration:refresh (ami az összes saját táblát eldobja és újrahúzza)
+    - a data seederben csak az integrációs tesztek adatai vannak, a sémaváltozással összefüggő default adatbetöltés, legacy migráció stb. helye a migrationökben van (bármit is mond a laravelbook.com meg mások), hiszen azok az adatok abszolút függenek az aktuális sémaverziótól.
