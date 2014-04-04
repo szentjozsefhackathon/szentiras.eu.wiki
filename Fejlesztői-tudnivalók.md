@@ -12,7 +12,9 @@
 
 # Fejlesztői környezet
 - NetBeans
-- https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
+    - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
+- IntelliJ
+    - sajnos az Ultimate Edition érdemes csak
 
 # Telepítés
 ## DB
@@ -39,3 +41,11 @@
 - fontos, hogy az adatbázisséma minden módosítása migration legyen
     - feltöltés előtt tesztelni kell, ehhez --env=testing beállításnál használható a migration:refresh (ami az összes saját táblát eldobja és újrahúzza)
     - a data seederben csak az integrációs tesztek adatai vannak, a sémaváltozással összefüggő default adatbetöltés, legacy migráció stb. helye a migrationökben van (bármit is mond a laravelbook.com meg mások), hiszen azok az adatok abszolút függenek az aktuális sémaverziótól.
+- A tesztelésről
+    - a célunk, hogy minél többen kapcsolódjanak be a fejlesztésbe
+    - egy ilyen open source projektnél különösen fontos, hogy sok automatizált teszt legyen
+        - unit testek: live függőségek nélkül, minden service-t (adatbázis, mailer, dropbox etc.) mockolva
+        - integrációs tesztek: előre vagy a teszt közben bekonfigurált teszt-service-ekkel
+        - funkcionális tesztek: Selenium
+- Code review
+    - fontos, hogy jó minőségű kód kerüljön be, DRY, SOLID, KISS
