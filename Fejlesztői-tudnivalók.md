@@ -1,19 +1,21 @@
 # Linux
 - Ha Linux alatt fejlesztesz, szükséged lesz egy Apache-Mysql-Php installációra: https://help.ubuntu.com/community/ApacheMySQLPHP
+- git telepítése
 - Clone-ozd ki a /var/www-be a fájlokat
 - chown a saját nevedre
 - apache-ba új site, a2ensite dev.szentiras.hu
 - a2enmode rewrite
 
 # Windows
-- xampp
+- [xampp](https://www.apachefriends.org/hu/index.html)
 -- új vhost
-- composer
+- [git](http://msysgit.github.io/)
+- [composer](https://getcomposer.org)
 
 # Fejlesztői környezet
-- NetBeans
+- [NetBeans](https://netbeans.org/)
     - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
-- IntelliJ
+- [InelliJ](http://www.jetbrains.com/idea/)
     - sajnos az Ultimate Edition érdemes csak
 
 # Telepítés
