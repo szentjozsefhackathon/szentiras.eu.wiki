@@ -48,4 +48,4 @@
         - integrációs tesztek: előre vagy a teszt közben bekonfigurált teszt-service-ekkel
         - funkcionális tesztek: Selenium
 - Code review
-    - fontos, hogy jó minőségű kód kerüljön be, DRY, SOLID, KISS
+    - fontos, hogy jó minőségű kód kerüljön be, [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)), [KISS](https://en.wikipedia.org/wiki/KISS_principle)
