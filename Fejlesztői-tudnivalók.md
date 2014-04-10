@@ -51,3 +51,6 @@
         - funkcionális tesztek: Selenium
 - Code review
     - fontos, hogy jó minőségű kód kerüljön be, [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)), [KISS](https://en.wikipedia.org/wiki/KISS_principle)
+- Code conventions, practices
+    - [PSR-1](http://www.php-fig.org/psr/psr-1/) és [PSR-2](http://www.php-fig.org/psr/psr-2/)
+    - dependency injection (a tesztelés segítésére)
