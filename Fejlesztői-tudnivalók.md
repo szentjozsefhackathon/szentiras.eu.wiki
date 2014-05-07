@@ -1,10 +1,10 @@
 # Linux
-- Ha Linux alatt fejlesztesz, szükséged lesz egy Apache-Mysql-Php installációra: https://help.ubuntu.com/community/ApacheMySQLPHP
+- Ha Linux alatt fejlesztesz, szükséged lesz egy Apache-Mysql-Php installációra: https://help.ubuntu.com/community/ApacheMySQLPHP (min. PHP 5.4)
 - git telepítése
 - Clone-ozd ki a /var/www-be a fájlokat
 - chown a saját nevedre
 - apache-ba új site, a2ensite dev.szentiras.hu
-- a2enmode rewrite
+- a2enmod rewrite
 
 # Windows
 - [xampp](https://www.apachefriends.org/hu/index.html)
@@ -24,6 +24,7 @@
 - séma és tesztadatbázis importálása
 
 ## App
+- enviroment változók beállítása (mysql user/pwd)
 - composer futtatása
 
 # Néhány vegyes gondolat
