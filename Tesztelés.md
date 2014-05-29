@@ -6,6 +6,8 @@ Nagy segítségünkre lehetsz a fejlesztésben, ha van rá tíz perced. Az aláb
 3. Hol álmodott Jákob arról, hogy az angyalok fel-alá mászkálnak ég és föld között?
 4. Keresd meg a szeretethimnuszt.
 
+A feladatok megoldásához a http://staging.szentiras.hu oldalt használjuk!
+
 ## Kérdések
 - Mi volt a feladat?
 - Mi az, ami könnyű volt?
