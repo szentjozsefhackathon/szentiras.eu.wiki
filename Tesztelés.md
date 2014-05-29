@@ -9,7 +9,7 @@ Nagy segítségünkre lehetsz a fejlesztésben, ha van rá tíz perced. Az aláb
 A feladatok megoldásához a http://staging.szentiras.hu oldalt használjuk!
 
 ## Kérdések
-- Mi volt a feladat?
+- Melyik feladattal dolgoztál?
 - Mi az, ami könnyű volt?
 - Mi az, ami nem volt egyértelmű? Hol akadtál el?
 - Mi könnyítette volna meg a feladat elvégzését?
