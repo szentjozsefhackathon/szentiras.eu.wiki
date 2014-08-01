@@ -1,4 +1,5 @@
-# Linux
+# Fejlesztőkörnyezet telepítése
+## Linux
 - Ha Linux alatt fejlesztesz, szükséged lesz egy Apache-Mysql-Php installációra: https://help.ubuntu.com/community/ApacheMySQLPHP (min. PHP 5.4)
 - git telepítése
 - Clone-ozd ki a /var/www-be a fájlokat
@@ -6,13 +7,13 @@
 - apache-ba új site, a2ensite dev.szentiras.hu
 - a2enmod rewrite
 
-# Windows
+## Windows
 - [xampp](https://www.apachefriends.org/hu/index.html)
 -- új vhost
 - [git](http://msysgit.github.io/)
 - [composer](https://getcomposer.org)
 
-# Fejlesztői környezet
+### IDE
 - [NetBeans](https://netbeans.org/)
     - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
 - [InelliJ](http://www.jetbrains.com/idea/)
@@ -35,7 +36,10 @@
         - lefuttatja a séma manipuláló migrationöket és a data seedert (ami a tesztadatokat tölti be)
         - lefuttatja a teszteket
         - sikeres tesztek esetén felpusholja a staging environmentbe az aktuális állapotot
-    - a staging environmentben (staging.szentiras.hu) van egy git hook, ami push után
+    - a master branch kerül ki a staging környezetbe (staging.szentiras.hu) automatikusan
+    - a production branch kerül ki az élesbe
+    - a production branchet normál esetben a master után pull requesttel húzzuk. A pull requestet a travis lefordítja, leteszteli, és ha zöld, akkor a pull request merge-ölése után megint travis, és az feltolja élesbe
+    - van egy git hook, ami push után
         - leállítja a webkiszolgálót
         - átáll az új kódra
         - letölti a függőségeket
