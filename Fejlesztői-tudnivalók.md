@@ -59,3 +59,5 @@
 - Code conventions, practices
     - [PSR-1](http://www.php-fig.org/psr/psr-1/) és [PSR-2](http://www.php-fig.org/psr/psr-2/)
     - dependency injection (a tesztelés segítésére)
+- Angol kód, kommentek, commit üzenetek
+    - angol nyelven csinálunk mindent, aminek köze van a kódhoz, erre volt már szükség pl. amikor az egyik library-be bug reportot küldtünk és a kijavításhoz a fejlesztőnek rá kellett nézni a mi kódunkra
