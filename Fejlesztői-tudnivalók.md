@@ -5,6 +5,7 @@
 - a fájlok másolása: 
 `clone https://github.com/borazslo/szentiras.hu.git /var/www/szentiras.hu`
 - tulajdonos átállítása saját névre: `chown _username_ -R /var/www/szentiras.hu/`
+- [laravel log engedélyezéséhez:](http://stackoverflow.com/a/23207524/2379355) `chgrp -R www-data app/storage`
 - apache-ban [új site létrehozása és engedélyezése](https://help.ubuntu.com/12.04/serverguide/httpd.html) (a DoumentRoot legyen `/var/www/szentiras.hu/public` ) + a2enmod rewrite
 - beállítani, hogy az új site http címére a szerver válaszoljon (pl. a `hosts` file-ba egy `127.0.0.1     dev.szentiras.hu` sor)
 - [npm](http://nodejs.org/) telepítése: `sudo apt-get install npm`
