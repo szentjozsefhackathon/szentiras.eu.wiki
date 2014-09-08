@@ -9,6 +9,7 @@
 - apache-ban [új site létrehozása és engedélyezése](https://help.ubuntu.com/12.04/serverguide/httpd.html) (a DoumentRoot legyen `/var/www/szentiras.hu/public` ) + a2enmod rewrite
 - beállítani, hogy az új site http címére a szerver válaszoljon (pl. a `hosts` file-ba egy `127.0.0.1     dev.szentiras.hu` sor)
 - [npm](http://nodejs.org/) telepítése: `sudo apt-get install npm`
+- [hunspell](http://hunspell.sourceforge.net/) telepítése magyar szótárral: `sudo apt-get install hunspell-hu`
 
 ## Windows
 - [xampp](https://www.apachefriends.org/hu/index.html)
