@@ -28,13 +28,13 @@
 - adatbázis létrehozása: `mysqladmin -u root -p create bible`
 - tesztadatbázis/séma importálása: `mysql -u root -p bible < /var/www/szentiras.hu/tmp/database.sql`
 - biztosabb, ha [lértrehozunk külön mysql felhasználót is](https://help.ubuntu.com/community/ApacheMySQLPHP#line-292)
-- [enviroment változók](https://help.ubuntu.com/community/EnvironmentVariables) beállítása (`MYSQL_SZENTIRAS_USER` és `MYSQL_SZENTIRAS_PASSWORD`)
-- függőségek telepítése (composer) és az adatbázis frissítése (artisan migrate):
+- [enviroment változók](https://help.ubuntu.com/community/EnvironmentVariables) beállítása (`MYSQL_SZENTIRAS_USER`, `MYSQL_SZENTIRAS_PASSWORD`, `SZENTIRAS_WEBAPP_ENVIRONMENT`)
+- függőségek telepítése (composer) és az adatbázis frissítése (artisan migrate): `install.sh`
 ```
 node_modules/.bin/bower --config.interactive=false install
 node_modules/.bin/grunt
 php composer.phar install
-php artisan migrate
+php artisan migrate --env=$SZENTIRAS_WEBAPP_ENVIRONMENT
 ```
 
 # Néhány vegyes gondolat
