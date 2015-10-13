@@ -1,6 +1,6 @@
 # Fejlesztőkörnyezet telepítése
 
-A Laravel Homesteadet használjuk, így a telepítés menete:
+A legegyszerűbb a Laravel Homesteadet használni, így a telepítés menete:
 - Vagrant telepítése https://www.vagrantup.com/downloads.html
 - [Git telepítése](http://git-scm.com/book/en/Getting-Started-Installing-Git) és [beállítása](http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup). (Windows: [git for windows](https://git-for-windows.github.io/))
 - git clone https://github.com/borazslo/szentiras.hu.git
@@ -9,17 +9,10 @@ A Laravel Homesteadet használjuk, így a telepítés menete:
 - Homestead.yaml beállítása (http://laravel.com/docs/5.1/homestead)
 - vagrant up
 
-Ezután beléphetünk a gépre, és inicializálhatjuk a honlapot.
-- belépés a virtuális gépre: `vagrant ssh` 
-- `cd szentiras-hu`
-- tesztadatbázis/séma importálása: `mysql -u homestead -psecret homestead < /home/vagrant/szentiras-hu/tmp/database.sql`
-- `export SZENTIRAS_WEBAPP_ENVIRONMENT=local`
-- függőségek telepítése (composer) és az adatbázis frissítése (artisan migrate): `./install.sh`
+Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis. 
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
    `php artisan szentiras:updateTexts {fordítás rövidítése} --file="{szövegforrás xls/xlsx/xlsm fájl elérési útja}"  --nohunspell`  
   vagy közvetlenül a központi dropbox fájlból (pontos url-ért keress meg): `php artisan szentiras:updateTexts {fordítás rövidítése} --url="{szövegforrás xls/xlsx/xlsm fájl dropbox elérhetősége}?raw=1"  --nohunspell`
-
-Ezzel létrejön egy virtuális gép, amiben minden benne van és lehet fejleszteni.
 
 ### Javasolt IDE
 - [NetBeans](https://netbeans.org/)
