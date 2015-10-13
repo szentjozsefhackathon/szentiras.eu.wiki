@@ -9,14 +9,7 @@ A Laravel Homesteadet használjuk, így a telepítés menete:
 - Homestead.yaml beállítása (http://laravel.com/docs/5.1/homestead)
 - vagrant up
 
-Ezzel létrejön egy virtuális gép, amiben minden benne van és lehet fejleszteni.
-
-### Javasolt IDE
-- [NetBeans](https://netbeans.org/)
-    - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
-- [PhpStorm vagy IntelliJ Ultimate](http://www.jetbrains.com)
-
-# Telepítés
+Ezután beléphetünk a gépre, és inicializálhatjuk a honlapot.
 - belépés a virtuális gépre: `vagrant ssh` 
 - `cd szentiras-hu`
 - tesztadatbázis/séma importálása: `mysql -u homestead -psecret homestead < /home/vagrant/szentiras-hu/tmp/database.sql`
@@ -25,6 +18,14 @@ Ezzel létrejön egy virtuális gép, amiben minden benne van és lehet fejleszt
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
    `php artisan szentiras:updateTexts {fordítás rövidítése} --file="{szövegforrás xls/xlsx/xlsm fájl elérési útja}"  --nohunspell`  
   vagy közvetlenül a központi dropbox fájlból (pontos url-ért keress meg): `php artisan szentiras:updateTexts {fordítás rövidítése} --url="{szövegforrás xls/xlsx/xlsm fájl dropbox elérhetősége}?raw=1"  --nohunspell`
+
+Ezzel létrejön egy virtuális gép, amiben minden benne van és lehet fejleszteni.
+
+### Javasolt IDE
+- [NetBeans](https://netbeans.org/)
+    - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
+- [PhpStorm vagy IntelliJ Ultimate](http://www.jetbrains.com)
+
 
 # Néhány vegyes gondolat
 - continuous deployment van, azaz:
