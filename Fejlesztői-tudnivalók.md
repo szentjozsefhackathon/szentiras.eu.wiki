@@ -1,43 +1,29 @@
 # Fejlesztőkörnyezet telepítése
 
-- Apache-Mysql-Php telepítése. (Minimum PHP 5.4, php5-gd és php5-mcrypt könyvtárakkal.)
- - Linux esetén információk: [LAMP](https://help.ubuntu.com/community/ApacheMySQLPHP), [php5-gd](http://www.cyberciti.biz/faq/ubuntu-linux-install-or-add-php-gd-support-to-apache/), php5-[mcrypt](http://php.net/manual/en/mcrypt.installation.php).
- - Windows esetén ajánlott: [xampp](https://www.apachefriends.org/hu/index.html).
+A Laravel Homesteadet használjuk, így a telepítés menete:
+- Vagrant telepítése https://www.vagrantup.com/downloads.html
 - [Git telepítése](http://git-scm.com/book/en/Getting-Started-Installing-Git) és [beállítása](http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup). (Windows: [git for windows](https://git-for-windows.github.io/))
- - Majd a fájlok másolása: `clone https://github.com/borazslo/szentiras.hu.git /var/www/szentiras.hu`
- - A tulajdonos átállítása saját névre: `chown _username_ -R /var/www/szentiras.hu/`
- - [Laravel loghoz hozzáférés engedélyezéséhez:](http://stackoverflow.com/a/23207524/2379355) `chgrp -R www-data app/storage`
-- Apache-ban [új virtuális host létrehozása és engedélyezése](https://help.ubuntu.com/12.04/serverguide/httpd.html) 
-(a DoumentRoot legyen `/var/www/szentiras.hu/public` ) + a2enmod rewrite
- - valamint beállítani, hogy az új site http címére a virtuális szerver válaszoljon (pl. a `hosts` file-ba egy `127.0.0.1     dev.szentiras.hu` sor)
-- [npm](http://nodejs.org/) telepítése: `sudo apt-get install npm`
-- [composer](https://getcomposer.org) telepítése
-- Opcionális (a teljes működéshez szükséges, de már ezek nélkül is lehet fejelszteni):
- - [sphinx](http://sphinxsearch.com/) keresőmotor telepítése. E nélkül nem működik a keresés.
- - [redis](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis) (cache) telepítése.
- - [hunspell](http://hunspell.sourceforge.net/) telepítése magyar szótárral: `sudo apt-get install hunspell-hu`.
+- git clone https://github.com/borazslo/szentiras.hu.git
+- cd szentiras.hu
+- vendor\bin\homestead make
+- Homestead.yaml beállítása (http://laravel.com/docs/5.1/homestead)
+- vagrant up
+
+Ezzel létrejön egy virtuális gép, amiben minden benne van és lehet fejleszteni.
 
 ### Javasolt IDE
 - [NetBeans](https://netbeans.org/)
     - https://netbeans.org/kb/docs/php/configure-php-environment-ubuntu.html
-- [InelliJ](http://www.jetbrains.com/idea/)
-    - sajnos az Ultimate Edition érdemes csak
+- [PhpStorm vagy IntelliJ Ultimate](http://www.jetbrains.com)
 
 # Telepítés
-- adatbázis létrehozása: `mysqladmin -u root -p create bible`
-- tesztadatbázis/séma importálása: `mysql -u root -p bible < /var/www/szentiras.hu/tmp/database.sql`
-- biztosabb, ha [lértrehozunk külön mysql felhasználót is](https://help.ubuntu.com/community/ApacheMySQLPHP#line-292)
-- [enviroment változók](https://help.ubuntu.com/community/EnvironmentVariables) beállítása (`MYSQL_SZENTIRAS_USER`, `MYSQL_SZENTIRAS_PASSWORD`, `SZENTIRAS_WEBAPP_ENVIRONMENT`=dev/staging/production)
-- függőségek telepítése (composer) és az adatbázis frissítése (artisan migrate): `install.sh`
-```
-node_modules/.bin/bower --config.interactive=false install
-node_modules/.bin/grunt
-php composer.phar install
-php artisan migrate --env=$SZENTIRAS_WEBAPP_ENVIRONMENT
-```
+- belépés a virtuális gépre: `vagrant ssh` 
+- `cd szentiras-hu`
+- tesztadatbázis/séma importálása: `mysql -u homestead -psecret homestead < /home/vagrant/szentiras-hu/tmp/database.sql`
+- `export SZENTIRAS_WEBAPP_ENVIRONMENT=local`
+- függőségek telepítése (composer) és az adatbázis frissítése (artisan migrate): `./install.sh`
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
-   `php artisan szentiras:updateTexts {fordítás rövidítése} --file="{szövegforrás xls/xlsx/xlsm fájl elérési útja}"  --nohunspell`
-  
+   `php artisan szentiras:updateTexts {fordítás rövidítése} --file="{szövegforrás xls/xlsx/xlsm fájl elérési útja}"  --nohunspell`  
   vagy közvetlenül a központi dropbox fájlból (pontos url-ért keress meg): `php artisan szentiras:updateTexts {fordítás rövidítése} --url="{szövegforrás xls/xlsx/xlsm fájl dropbox elérhetősége}?raw=1"  --nohunspell`
 
 # Néhány vegyes gondolat
