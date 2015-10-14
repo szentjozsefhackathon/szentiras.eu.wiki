@@ -3,13 +3,12 @@
 A legegyszerűbb a Laravel Homesteadet használni, így a telepítés menete:
 - Vagrant telepítése https://www.vagrantup.com/downloads.html
 - [Git telepítése](http://git-scm.com/book/en/Getting-Started-Installing-Git) és [beállítása](http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup). (Windows: [git for windows](https://git-for-windows.github.io/))
-- git clone https://github.com/borazslo/szentiras.hu.git
-- cd szentiras.hu
-- vendor\bin\homestead make
-- Homestead.yaml beállítása (http://laravel.com/docs/5.1/homestead)
+- Szedd le valahová a forráskódot, git clone https://github.com/borazslo/szentiras.hu.git
+- A Homestead.yaml.sample file-t másold le Homestead.yaml néven és állítsd be a folder mappinget
+- állítsd be a host fájlodba, hogy `127.0.0.1 dev.szentiras.hu`
 - vagrant up
 
-Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis. 
+Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis.
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
    `php artisan szentiras:updateTexts {fordítás rövidítése} --file="{szövegforrás xls/xlsx/xlsm fájl elérési útja}"  --nohunspell`  
   vagy közvetlenül a központi dropbox fájlból (pontos url-ért keress meg): `php artisan szentiras:updateTexts {fordítás rövidítése} --url="{szövegforrás xls/xlsx/xlsm fájl dropbox elérhetősége}?raw=1"  --nohunspell`
