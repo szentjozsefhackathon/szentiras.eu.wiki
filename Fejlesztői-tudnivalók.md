@@ -56,3 +56,15 @@ A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
     - dependency injection (a tesztelés segítésére)
 - Angol kód, kommentek, commit üzenetek
     - angol nyelven csinálunk mindent, aminek köze van a kódhoz, erre volt már szükség pl. amikor az egyik library-be bug reportot küldtünk és a kijavításhoz a fejlesztőnek rá kellett nézni a mi kódunkra
+
+### Hyper-V és Vagrant Windows 10-en
+Ha szeretnél Windows Mobile applikációt is fejleszteni és emelett Laravel Homesteadet is használni, kell egy kis kavarás, mivel a Hyper-V és a VirtualBox ütik egymást.
+
+A Laravel Homestead egyelőre nem támogatja a hyperv-t, ezért a következők a teendők:
+- https://code.johnpbloch.com/2015/07/laravel-homestead-on-hyperv/
+- Hyper-V managerben kell egy új Internal switch
+- a Windows Settings > Network & Sharing Centerben az internetkapcsolatot meg kell osztani az imént létrehozott virtuális kapcsolattal (ettől lesz majd a Hyper-V-s gépünknek IP-címe)
+- a Homestead.rb fájlt át kell írni, hogy a virtuális gép által látott IP-címmel próbálja a megosztott könyvtárt megosztani:
+-- config.vm.synced_folder ... blabla ... smb_host: "a te hosztneved", **options
+-- config.vm.synced_folder '.', '/home/vagrant', disabled: true
+
