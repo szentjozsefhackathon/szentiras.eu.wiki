@@ -65,8 +65,7 @@ A Laravel Homestead egyelőre nem támogatja a hyperv-t, ezért a következők a
 - Hyper-V managerben kell egy új Internal switch
 - a Windows Settings > Network & Sharing Centerben az internetkapcsolatot meg kell osztani az imént létrehozott virtuális kapcsolattal (ettől lesz majd a Hyper-V-s gépünknek IP-címe)
 - a Homestead.rb fájlt át kell írni, hogy a virtuális gép által látott IP-címmel próbálja a megosztott könyvtárt megosztani:
-
-    blabla 
-    config.vm.synced_folder ... blabla ... smb_host: "a te hosztneved", **options
-    config.vm.synced_folder '.', '/home/vagrant', disabled: true
+    - blabla 
+    - config.vm.synced_folder ... blabla ... smb_host: "a te hosztneved", **options
+    - config.vm.synced_folder '.', '/home/vagrant', disabled: true
 
