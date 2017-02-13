@@ -12,4 +12,7 @@ Ha segíteni szeretnél, kattints [ide](Hogyan-seg%C3%ADthetek%3F)!
 
 ###Igehely - MZs
 Windows asztalra rögzíthető kisalkalmazás, amely megadott szentírási hely(ek)et jelenít meg az asztalon az alapértelmezett vagy megadott fordításban.
-http://dev.macak.hu/igehely-mzs
+http://dev.macak.hu/igehely-
+
+###Továbbá
+(Készülőben lévő *Drupal 8 modul*: https://www.drupal.org/node/2805897)
