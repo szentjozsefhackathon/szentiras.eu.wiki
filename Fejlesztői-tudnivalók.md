@@ -5,7 +5,7 @@ A telepítés menete:
 - Vagrant telepítése https://www.vagrantup.com/downloads.html
 - [Git telepítése](http://git-scm.com/book/en/Getting-Started-Installing-Git) és [beállítása](http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup). (Windows: [git for windows](https://git-for-windows.github.io/))
 - Szedd le valahová a szentiras.hu kódját `git clone https://github.com/borazslo/szentiras.hu`
-- Szedd le valahová a Homestead-et, `git clone https://github.com/laravel/homestead.git Homestead`
+- Telepítsd a Homestead-et: https://laravel.com/docs/5.4/homestead
 - A Vagrantfile.sample fájlt másold le Vagrantfile néven és a confDir-t állítsd be az előző lépésben létrehozott könyvtárba
 - Szedd le valahová a forráskódot, `git clone https://github.com/borazslo/szentiras.hu.git`
 - A Homestead.yaml.sample file-t másold le Homestead.yaml néven és állítsd be a folder mappinget, hogy a virtuális gépen létrehozott könyvtár megfeleljen a saját gépeden lévő könyvtárnak
