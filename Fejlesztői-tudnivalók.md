@@ -2,14 +2,10 @@
 
 A legegyszerűbb a Laravel Homesteadet használni, így nem kell a gépedre PHP-t, MySqlt, webszervert telepíteni, hamem egy virtuális gépet rakunk fel, ami minden szükséges alkalmazást tartalmaz, megfelelően konfigurálva.
 A telepítés menete:
-- Vagrant telepítése https://www.vagrantup.com/downloads.html
-- [Git telepítése](http://git-scm.com/book/en/Getting-Started-Installing-Git) és [beállítása](http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup). (Windows: [git for windows](https://git-for-windows.github.io/))
-- Szedd le valahová a szentiras.hu kódját `git clone https://github.com/borazslo/szentiras.hu`
-- Telepítsd a Homestead-et: https://laravel.com/docs/5.4/homestead
-- A Vagrantfile.sample fájlt másold le Vagrantfile néven és a confDir-t állítsd be az előző lépésben létrehozott könyvtárba
+- Telepítsd a Homestead-et: https://laravel.com/docs/5.4/homestead (ehhez kell virtualbox, vagrant)
+- A Homestead.yaml-ot állítsd be oda, ahova majd le fogod szedni a forráskódot. A legjobb a vagranton belülről leszedni.
 - Szedd le valahová a forráskódot, `git clone https://github.com/borazslo/szentiras.hu.git`
-- A Homestead.yaml.sample file-t másold le Homestead.yaml néven és állítsd be a folder mappinget, hogy a virtuális gépen létrehozott könyvtár megfeleljen a saját gépeden lévő könyvtárnak
-- állítsd be a host fájlodba, hogy `127.0.0.1 dev.szentiras.hu`
+- TODO: ezt dokumentálni kéne, az after.sh-t meg kell változtani, hogy minden fölkerüljön a vagrant gépre, ami kell
 - vagrant up
 
 Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis.
