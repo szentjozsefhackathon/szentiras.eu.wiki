@@ -13,6 +13,7 @@ A telepítés menete:
 folders: - map: c:/prog/www/szentiras.hu to: /home/vagrant/szentiras-hu
 sites: map: dev.szentiras.hu to: /home/vagrant/szentiras-hu/public
 databases: - bible
+variables: key:APP_ENV value:local
 - az after.sh tartalmát (a homestead könyvtárban írd felül a repositoryban lévő after.sh-val)
 - vagrant up
 
