@@ -16,6 +16,9 @@ databases: - bible
 variables: key:APP_ENV value:local
 - az after.sh tartalmát (a homestead könyvtárban írd felül a repositoryban lévő after.sh-val)
 - vagrant up
+- lehet, hogy a php memória beállítást növelni kell:
+sudo vim /etc/php/7.0/cli/php.ini
+memory_limit legyen 2048M
 
 Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis.
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
