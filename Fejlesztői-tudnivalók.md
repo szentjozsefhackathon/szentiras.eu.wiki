@@ -20,8 +20,7 @@ variables: key:APP_ENV value:local
 Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis.
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
 A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
-   `php artisan szentiras:updateTexts {fordítás rövidítése} --file="{szövegforrás xls/xlsx/xlsm fájl elérési útja}"  --nohunspell`  
-  vagy közvetlenül a központi dropbox fájlból (pontos url-ért keress meg): `php artisan szentiras:updateTexts {fordítás rövidítése} --url="{szövegforrás xls/xlsx/xlsm fájl dropbox elérhetősége}?raw=1"  --nohunspell`
+   `php artisan szentiras:updateTexts`
 
 ### Javasolt IDE
 - [NetBeans](https://netbeans.org/)
