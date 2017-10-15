@@ -25,6 +25,7 @@ A telepítés menete:
     variables: 
         - key: APP_ENV 
           value: local
+
 - az after.sh tartalmát (a homestead könyvtárban írd felül a repositoryban lévő after.sh-val)
 - vagrant up
 
