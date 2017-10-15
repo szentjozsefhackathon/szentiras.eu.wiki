@@ -75,7 +75,7 @@ A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
     - angol nyelven csinálunk mindent, aminek köze van a kódhoz, erre volt már szükség pl. amikor az egyik library-be bug reportot küldtünk és a kijavításhoz a fejlesztőnek rá kellett nézni a mi kódunkra
 
 ### Hyper-V és Vagrant Windows 10-en
-Ha szeretnél Windows Mobile applikációt is fejleszteni és emelett Laravel Homesteadet is használni, kell egy kis kavarás, mivel a Hyper-V és a VirtualBox ütik egymást.
+Ha Hyper-V-t és emelett Laravel Homesteadet is szeretnél használni, kell egy kis kavarás, mivel a Hyper-V és a VirtualBox ütik egymást.
 
 A Laravel Homestead egyelőre nem támogatja a hyperv-t, ezért a következők a teendők:
 - https://code.johnpbloch.com/2015/07/laravel-homestead-on-hyperv/
