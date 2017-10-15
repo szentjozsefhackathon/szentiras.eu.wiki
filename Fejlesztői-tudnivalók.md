@@ -10,10 +10,20 @@ A telepítés menete:
 - majd `git checkout v6.3.0 -b v6.3.0`
 - `bash init.sh`
 - A Homestead.yaml-ot állítsd be:
-folders: - map: c:/prog/www/szentiras.hu to: /home/vagrant/szentiras-hu
-sites: map: dev.szentiras.hu to: /home/vagrant/szentiras-hu/public
-databases: - bible
-variables: key:APP_ENV value:local
+    folders:
+        - map: c:/prog/www/szentiras.hu 
+          to: /home/vagrant/szentiras-hu 
+
+    sites: 
+        - map: dev.szentiras.hu 
+          to: /home/vagrant/szentiras-hu/public 
+      
+    databases: 
+        - bible 
+    
+    variables: 
+        - key: APP_ENV 
+          value: local
 - az after.sh tartalmát (a homestead könyvtárban írd felül a repositoryban lévő after.sh-val)
 - vagrant up
 
