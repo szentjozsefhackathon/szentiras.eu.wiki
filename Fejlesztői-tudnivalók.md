@@ -42,7 +42,7 @@ A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
 
 # Néhány vegyes gondolat
 - continuous deployment van, azaz:
-    - push után a travis-mc.org/borazslo/szentiras.hu
+    - push után a travis-ci.org/borazslo/szentiras.hu
         - letölti a függőségeket
         - létrehozza az adatbázist
         - lefuttatja a séma manipuláló migrationöket és a data seedert (ami a tesztadatokat tölti be)
