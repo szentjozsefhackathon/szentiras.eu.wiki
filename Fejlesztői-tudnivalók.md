@@ -26,10 +26,10 @@ A telepítés menete:
         - key: APP_ENV 
           value: local
 
-- az after.sh tartalmát (a homestead könyvtárban írd felül a repositoryban lévő after.sh-val)
 - vagrant up
 
 Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis.
+- az after.sh-t le kell futtatni utólag (a homestead-be berakni elég törékeny sajnos)
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
 A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
    `php artisan szentiras:updateTexts`
