@@ -33,6 +33,7 @@ Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve v
 - Adatbázis feltöltése fordításokkal / versekkel helyi fájlból:
 A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
    `php artisan szentiras:updateTexts`
+Ahhoz hogy ez működjön, be kell állítani a dropbox linket a szövegforrás fájlhoz (a dl=0 paramétert dl=1-re lecserélni) a .env fájlban.
 
 ### Javasolt IDE
 - [NetBeans](https://netbeans.org/)
