@@ -38,6 +38,9 @@ A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
 Ahhoz hogy ez működjön, be kell állítani a dropbox linket a szövegforrás fájlhoz (a dl=0 paramétert dl=1-re lecserélni) a .env fájlban.
 
 ## WSL (Windows Subsystem for Linux)
+
+
+```
 sudo apt update
 sudo apt install php
 sudo apt install mysql-server
@@ -73,6 +76,8 @@ php5.6 artisan migrate -n
 -> .env-be beirni a dropbox linket
 
 php5.6 artisan szentiras:updateTexts
+php5.6 artisan serve
+```
 
 ### Javasolt IDE
 - [NetBeans](https://netbeans.org/)
