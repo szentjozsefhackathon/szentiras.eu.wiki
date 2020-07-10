@@ -1,5 +1,7 @@
 # Fejlesztőkörnyezet telepítése
 
+## Laravel Homestead
+
 A legegyszerűbb a Laravel Homesteadet használni, így nem kell a gépedre PHP-t, MySqlt, webszervert telepíteni, hamem egy virtuális gépet rakunk fel, ami minden szükséges alkalmazást tartalmaz, megfelelően konfigurálva.
 A telepítés menete:
 - valahova szedd le a kódot gittel (pl. c:\prog\www\szentiras.hu)
@@ -34,6 +36,43 @@ Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve v
 A virtuális gépre belépve (vagrant ssh, cd szentiras-hu):
    `php artisan szentiras:updateTexts`
 Ahhoz hogy ez működjön, be kell állítani a dropbox linket a szövegforrás fájlhoz (a dl=0 paramétert dl=1-re lecserélni) a .env fájlban.
+
+## WSL (Windows Subsystem for Linux)
+sudo apt update
+sudo apt install php
+sudo apt install mysql-server
+sudo add-apt-repository ppa:ondrej/nginx-mainline
+sudo add-apt-repository ppa:ondrej/php
+sudo apt install php5.6
+curl -sL https://raw.githubusercontent.com/creationix/nvm/v0.33.11/install.sh -o install_nvm.sh
+bash install_nvm.sh
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+nvm install v6.2.2
+sudo apt install php5.6-xml
+sudo apt install php5.6-zip
+sudo apt install php5.6-gd
+sudo apt install php5.6-mbstring
+sudo apt install php5.6-mysql
+sudo apt install php5.6-curl
+cp .env.example .env
+source install-dev.sh
+sudo service mysql start
+sudo mysql
+CREATE USER 'homestead'@'localhost' IDENTIFIED BY 'secret';
+GRANT ALL PRIVILEGES ON *.* TO 'homestead'@'localhost';
+exit;
+sudo mysql < ./tmp/database.sql
+echo '[mysqld]' | sudo tee /etc/mysql/conf.d/szentiras-hu.cnf
+echo 'query_cache_type=1' | sudo tee --append /etc/mysql/conf.d/szentiras-hu.cnf
+sudo service mysql restart
+sudo apt-get install -y hunspell
+sudo apt-get install -y hunspell-hu
+php5.6 artisan migrate -n
+-> .env-be beirni a dropbox linket
+
+php5.6 artisan szentiras:updateTexts
 
 ### Javasolt IDE
 - [NetBeans](https://netbeans.org/)
