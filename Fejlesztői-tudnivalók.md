@@ -12,7 +12,7 @@ A telepítés menete:
 - majd `git checkout v6.3.0 -b v6.3.0`
 - `bash init.sh`
 - A Homestead.yaml-ot állítsd be:
-
+```
     folders:
         - map: c:/prog/www/szentiras.hu 
           to: /home/vagrant/szentiras-hu 
@@ -27,7 +27,7 @@ A telepítés menete:
     variables: 
         - key: APP_ENV 
           value: local
-
+```
 - vagrant up
 
 Ezzel létrejön egy virtuális gép, amin minden szükséges dolog telepítve van és egy csökkentett tartalmú tesztadatbázis.
