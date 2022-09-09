@@ -74,7 +74,7 @@ sudo service mysql restart
 sudo apt-get install -y hunspell
 sudo apt-get install -y hunspell-hu
 php5.6 artisan migrate -n
--> .env-be beirni a dropbox linket
+-> .env-be beirni a dropbox linket (de dl=0 helyett dl=1 kell)
 
 php5.6 artisan szentiras:updateTexts
 php5.6 artisan serve
