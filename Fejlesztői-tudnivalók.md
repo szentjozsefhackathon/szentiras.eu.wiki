@@ -60,15 +60,16 @@ sudo apt install php5.6-mbstring
 sudo apt install php5.6-mysql
 sudo apt install php5.6-curl
 cp .env.example .env
-source install-dev.sh
-sudo service mysql start
-sudo mysql
-CREATE USER 'homestead'@'localhost' IDENTIFIED BY 'secret';
-GRANT ALL PRIVILEGES ON *.* TO 'homestead'@'localhost';
-exit;
 sudo mysql < ./tmp/database.sql
 echo '[mysqld]' | sudo tee /etc/mysql/conf.d/szentiras-hu.cnf
-echo 'query_cache_type=1' | sudo tee --append /etc/mysql/conf.d/szentiras-hu.cnf
+# TODO ez nem mukodik MySQL 8-nal, echo 'query_cache_type=1' | sudo tee --append /etc/mysql/conf.d/szentiras-hu.cnf
+echo 'default_authentication_plugin=mysql_native_password' | sudo tee --append /etc/mysql/conf.d/szentiras-hu.cnf
+sudo service mysql start
+sudo mysql
+CREATE USER 'homestead'@'localhost' IDENTIFIED WITH mysql_native_password BY 'secret';
+GRANT ALL PRIVILEGES ON *.* TO 'homestead'@'localhost';
+exit;
+source install-dev.sh
 sudo service mysql restart
 sudo apt-get install -y hunspell
 sudo apt-get install -y hunspell-hu
