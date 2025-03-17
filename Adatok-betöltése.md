@@ -94,3 +94,64 @@ sh upload-script.sh
 ```
 
 A `szentiras:media` parancs segítségével változtatni is lehet (törölni, cserélni, átmozgatni, ld. `php artisan szentiras:media --help`).
+
+Itt egy példa átnevező scriptre:
+
+```bash
+#!/bin/bash
+
+# Declare an associative array for your mappings
+declare -A mapping=(
+    ["03_Le"]="LEV"
+    ["04_Nu"]="NUM"
+    ["05_De"]="DEU"
+    ["06_Jo"]="JOS"
+    ["07_Ju"]="JDG"
+    ["08_Ru"]="RUT"
+    ["09_1Sa"]="1SA"
+    ["10_2Sa"]="2SA"
+    ["11_1Ki"]="1KI"
+    ["12_2Ki"]="2KI"
+    ["13_1Ch"]="1CH"
+    ["14_2Ch"]="2CH"
+    ["15_Ezr"]="EZR"
+    ["16_Ne"]="NEH"
+    ["17_Es"]="EST"
+    ["18_Jb"]="JOB"
+    ["19_Ps"]="PSA"
+    ["23_Is"]="ISA"
+    ["24_Jer"]="JER"
+    ["26_Eze"]="EZK"
+    ["27_Da"]="DAN"
+    ["32_Jon"]="JON"
+    ["40_Mt"]="MAT"
+    ["41_Mk"]="MRK"
+    ["42_Lk"]="LUK"
+    ["43_Jn"]="JHN"
+    ["44_Ac"]="ACT"
+    ["54_1Ti"]="1TI"
+    ["55_2Ti"]="2TI"
+    ["56_Tit"]="TIT"
+    ["59_Ja"]="JAS"
+    ["62_1Jn"]="1JN"
+    ["66_Re"]="REV"
+)
+
+# Loop through all files in the current directory
+for file in *.jpg; do
+    # Extract the prefix (e.g., "03_Le") from the filename
+    prefix=$(echo "$file" | cut -d'_' -f1-2)
+
+    # Check if the prefix exists in the mapping
+    if [[ -n "${mapping[$prefix]}" ]]; then
+        # Create the new name
+        new_name="${mapping[$prefix]}_$(echo "$file" | cut -d'_' -f3- )"
+
+        # Rename the file
+        mv "$file" "$new_name"
+        echo "Renamed $file to $new_name"
+    else
+        echo "No mapping found for $file"
+    fi
+done
+```
