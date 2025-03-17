@@ -21,7 +21,7 @@ docker compose --env-file .env.prod up -d
 Ezek után pedig jöhet az adatok betöltése,
 
 ```
-docker compose --env-file .env.prod exec app bash
+docker compose --env-file .env.prod exec -u www-data app bash
 ```
 
 
