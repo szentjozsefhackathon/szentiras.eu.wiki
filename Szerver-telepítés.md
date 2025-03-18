@@ -4,7 +4,7 @@ Hogy ne kelljen container registry-t, illetve pull költséget fizetni, .tar.gz 
 sh build-prod-image.sh
 ```
 
-Ezt föl kell másolni a szerverre, ott `gunzip szeu-prod.tar.gz`.
+Ezt föl kell másolni a szerverre, ott `gunzip -c szeu-prod.tar.gz | docker load`.
 
 Föl kell másolni a szerverre a `deploy` és a `docker` mappát, a `docker-compose.prod.yml` fájlt és a `env.prod.dist` fájlt.
 A `docker-compose.prod.yml`-t le kell másolni `docker-compose.yml` néven és átírni a host nevet benne. 
