@@ -32,6 +32,16 @@ Ezek után pedig jöhet az adatok betöltése,
 docker compose --env-file .env.prod exec -u www-data app bash
 ```
 
+Ha esetleg újra kell indexelni a sphinx-et, akkor a containeren belül ezt kell mondani:
+
+```
+touch /opt/sphinx/trigger/indexer
+```
+
+(Ennek a fájlnak a jelenléte triggereli az indexert.)
+
+### Tűzfal probléma
+
 Az `ufw` nagyon jó, csakhogy a docker simán kinyitja a portot akkor is, ha az ufw letiltja... Ha csak pl. SSH tunnelen keresztül akarsz elérni egy container portot, akkor "127.0.0.1:5432:5432" pl., amit a compose ports szekciójába beírhatsz.
 
 
