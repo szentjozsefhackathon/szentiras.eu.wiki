@@ -72,7 +72,9 @@ touch /opt/sphinx/trigger/indexer
 ### Görög szótár betöltése
 AI segítségével generáltunk szótárat is, amit nem túl meglepő módon szintén fájlrendszerből vagy s3-ból lehet betölteni.
 
-`php artisan szentiras:generate-strong-word-translations --source=s3`
+```
+php artisan szentiras:generate-strong-word-translations --source=s3
+```
 
 Ez betölti a fordításokat az adatbázisba a `translation` mappából, pl. `translation/4965_claude-3-5-haiku-20241022.json`.
 
