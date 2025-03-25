@@ -63,6 +63,12 @@ php artisan szentiras:import-greek --create-vectors --source=s3
 Ez a letölti a szövegeket, a szóelemezéseket GitHubról és betölti az adatbázisba, majd letölti az s3-ról a vektorokat és azokat is betölti (a `vectors_greek` mappából, pl `vectors_greek/BMT_REV_text-embedding-3-large_512.22`).
 Ezt különböző variációkban lehet használni, ld. `php artisan szentiras:import-greek --help`.
 
+Ez után a Sphinx-et újra kell indexelni: 
+
+```
+touch /opt/sphinx/trigger/indexer
+```
+
 ### Görög szótár betöltése
 AI segítségével generáltunk szótárat is, amit nem túl meglepő módon szintén fájlrendszerből vagy s3-ból lehet betölteni.
 
